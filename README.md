@@ -1,11 +1,7 @@
 # Каталог литературных карт (KML)
 
-## Как запустить локально
-В терминале внутри папки `lit-maps-catalog`:
-```bash
-python -m http.server 8080
-```
-Откройте `http://localhost:8080`.
+## Открыть каталог онлайн
+Каталог доступен по ссылке: https://yamakasyamel-dotcom.github.io/lit-maps-catalog/
 
 ## Как опубликовать бесплатно
 1. Загрузите папку `lit-maps-catalog` в репозиторий GitHub.
