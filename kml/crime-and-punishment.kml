@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+  <Document>
+    <name>Преступление и наказание (1866)</name>
+    <Placemark>
+      <name>Каморка Раскольникова (Столярный пер.)</name>
+      <description>Отправная точка маршрутов героя по Петербургу.</description>
+      <Point><coordinates>30.3125,59.9272,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Сенная площадь</name>
+      <description>Перекрёсток городских слухов и встреч.</description>
+      <Point><coordinates>30.3175,59.9269,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Дом старухи-процентщицы</name>
+      <description>Набережная канала Грибоедова.</description>
+      <Point><coordinates>30.3069,59.9267,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Контора надзирателя</name>
+      <description>Вознесенский проспект / Средняя Подьяческая.</description>
+      <Point><coordinates>30.3086,59.9234,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Маршрут Раскольникова</name>
+      <LineString>
+        <tessellate>1</tessellate>
+        <coordinates>
+          30.3125,59.9272,0
+          30.3175,59.9269,0
+          30.3069,59.9267,0
+          30.3086,59.9234,0
+        </coordinates>
+      </LineString>
+    </Placemark>
+  </Document>
+</kml>

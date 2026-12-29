@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+  <Document>
+    <name>Мастер и Маргарита (Москва)</name>
+    <Placemark>
+      <name>Патриаршие пруды</name>
+      <description>Разговор Берлиоза и Бездомного с Воландом.</description>
+      <Point><coordinates>37.5924,55.7636,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>«Нехорошая квартира» (Большая Садовая, 10)</name>
+      <description>Резиденция свиты Воланда.</description>
+      <Point><coordinates>37.5923,55.7676,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Особняк Маргариты (Спасопесковский пер.)</name>
+      <description>Дом в переулках Арбата.</description>
+      <Point><coordinates>37.5889,55.7495,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Маршрут по Москве</name>
+      <LineString>
+        <tessellate>1</tessellate>
+        <coordinates>
+          37.5924,55.7636,0
+          37.5923,55.7676,0
+          37.5889,55.7495,0
+        </coordinates>
+      </LineString>
+    </Placemark>
+  </Document>
+</kml>

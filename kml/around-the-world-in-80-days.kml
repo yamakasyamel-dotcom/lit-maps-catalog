@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+  <Document>
+    <name>Навколо світу за 80 днів — Жуль Верн (1872)</name>
+    <description>Повний маршрут подорожі Філеаса Фоґґа та Жана Паспарту з Лондона навколо земної кулі з 2 жовтня по 21 грудня 1872 року.</description>
+
+    <Style id="city">
+      <IconStyle>
+        <color>ff3fd0f4</color>
+        <scale>1.1</scale>
+      </IconStyle>
+    </Style>
+    <Style id="port">
+      <IconStyle>
+        <color>ffeb9834</color>
+        <scale>1.1</scale>
+      </IconStyle>
+    </Style>
+    <Style id="event">
+      <IconStyle>
+        <color>ff3c4ce7</color>
+        <scale>1.2</scale>
+      </IconStyle>
+    </Style>
+    <Style id="route">
+      <LineStyle>
+        <color>ff00d7ff</color>
+        <width>3</width>
+      </LineStyle>
+    </Style>
+
+    <Placemark>
+      <name>2 жовтня 1872: Лондон (Старт)</name>
+      <description>Реформ-клуб. Філеас Фоґґ укладає парі на 20 000 фунтів стерлінгів, що об'їде світ за 80 днів, і о 20:45 вирушає з вокзалу Чарінг-Крос.</description>
+      <styleUrl>#city</styleUrl>
+      <TimeSpan><begin>1872-10-02</begin><end>1872-12-22</end></TimeSpan>
+      <Point><coordinates>-0.1331,51.5068,0</coordinates></Point>
+    </Placemark>
+
+    <Placemark>
+      <name>9 жовтня 1872: Суец</name>
+      <description>Прибуття на пароплаві «Монголія». Детектив Фікс уперше підозрює Фоґґа в пограбуванні Банку Англії.</description>
+      <styleUrl>#port</styleUrl>
+      <TimeSpan><begin>1872-10-09</begin><end>1872-12-22</end></TimeSpan>
+      <Point><coordinates>32.5498,29.9668,0</coordinates></Point>
+    </Placemark>
+
+    <Placemark>
+      <name>20 жовтня 1872: Бомбей (Мумбаї)</name>
+      <description>Мандрівники прибувають на два дні раніше графіка й вирушають залізницею вглиб Індії.</description>
+      <styleUrl>#port</styleUrl>
+      <TimeSpan><begin>1872-10-20</begin><end>1872-12-22</end></TimeSpan>
+      <Point><coordinates>72.8777,19.0760,0</coordinates></Point>
+    </Placemark>
+
+    <Placemark>
+      <name>22–23 жовтня 1872: Кхолбі — Аллахабад</name>
+      <description>Залізниця не добудована: Фоґґ купує слона Кіуні. По дорозі герої рятують молоду вдову Ауду від обряду саті.</description>
+      <styleUrl>#event</styleUrl>
+      <TimeSpan><begin>1872-10-22</begin><end>1872-12-22</end></TimeSpan>
+      <Point><coordinates>81.8463,25.4358,0</coordinates></Point>
+    </Placemark>
+
+    <Placemark>
+      <name>25 жовтня 1872: Калькутта (Колката)</name>
+      <description>Суд за інцидент із Паспарту в храмі Бомбея, застава у 2 000 фунтів і відплиття на пароплаві «Рангун».</description>
+      <styleUrl>#port</styleUrl>
+      <TimeSpan><begin>1872-10-25</begin><end>1872-12-22</end></TimeSpan>
+      <Point><coordinates>88.3639,22.5726,0</coordinates></Point>
+    </Placemark>
+
+    <Placemark>
+      <name>6–7 листопада 1872: Гонконг</name>
+      <description>Фікс споює Паспарту, щоб затримати Фоґґа. Паспарту сам потрапляє на пароплав «Карнатік», а Фоґґ наймає шхуну «Танкадера» до Шанхая.</description>
+      <styleUrl>#port</styleUrl>
+      <TimeSpan><begin>1872-11-06</begin><end>1872-12-22</end></TimeSpan>
+      <Point><coordinates>114.1694,22.3193,0</coordinates></Point>
+    </Placemark>
+
+    <Placemark>
+      <name>11 листопада 1872: Шанхай</name>
+      <description>Успішна пересадка з шхуни «Танкадера» на поштовий пароплав до Йокогами.</description>
+      <styleUrl>#port</styleUrl>
+      <TimeSpan><begin>1872-11-11</begin><end>1872-12-22</end></TimeSpan>
+      <Point><coordinates>121.4737,31.2304,0</coordinates></Point>
+    </Placemark>
+
+    <Placemark>
+      <name>13–14 листопада 1872: Йокогама</name>
+      <description>Возз'єднання з Паспарту, який працював акробатом у японському цирку. Відплиття через Тихий океан на «Генералі Гранті».</description>
+      <styleUrl>#event</styleUrl>
+      <TimeSpan><begin>1872-11-13</begin><end>1872-12-22</end></TimeSpan>
+      <Point><coordinates>139.6380,35.4437,0</coordinates></Point>
+    </Placemark>
+
+    <Placemark>
+      <name>3 грудня 1872: Сан-Франциско</name>
+      <description>Прибуття до Америки. Посадка на трансконтинентальний поїзд Центрально-Тихоокеанської залізниці.</description>
+      <styleUrl>#city</styleUrl>
+      <TimeSpan><begin>1872-12-03</begin><end>1872-12-22</end></TimeSpan>
+      <Point><coordinates>-122.4194,37.7749,0</coordinates></Point>
+    </Placemark>
+
+    <Placemark>
+      <name>7–9 грудня 1872: Скелясті гори — Омаха</name>
+      <description>Небезпечний переїзд через хиткий міст, напад індіанців сіу на поїзд і порятунок Паспарту.</description>
+      <styleUrl>#event</styleUrl>
+      <TimeSpan><begin>1872-12-07</begin><end>1872-12-22</end></TimeSpan>
+      <Point><coordinates>-95.9345,41.2565,0</coordinates></Point>
+    </Placemark>
+
+    <Placemark>
+      <name>11–12 грудня 1872: Нью-Йорк</name>
+      <description>Запізнення на пароплав «Чайна» на 45 хвилин. Фоґґ фрахтує вантажне судно «Генрієтта» і в морі викуповує його для перетину Атлантики.</description>
+      <styleUrl>#port</styleUrl>
+      <TimeSpan><begin>1872-12-11</begin><end>1872-12-22</end></TimeSpan>
+      <Point><coordinates>-74.0060,40.7128,0</coordinates></Point>
+    </Placemark>
+
+    <Placemark>
+      <name>20 грудня 1872: Квінстаун (Коб) — Ліверпуль</name>
+      <description>У Ліверпулі детектив Фікс нарешті арештовує Фоґґа, але за кілька годин з'ясовується, що справжнього злодія вже спіймано.</description>
+      <styleUrl>#event</styleUrl>
+      <TimeSpan><begin>1872-12-20</begin><end>1872-12-22</end></TimeSpan>
+      <Point><coordinates>-2.9916,53.4084,0</coordinates></Point>
+    </Placemark>
+
+    <Placemark>
+      <name>21 грудня 1872: Лондон (Фініш!)</name>
+      <description>Фоґґ думає, що програв парі, але завдяки подорожі на схід він виграв одну добу! О 20:45 він переступає поріг Реформ-клубу й перемагає.</description>
+      <styleUrl>#city</styleUrl>
+      <TimeSpan><begin>1872-12-21</begin><end>1872-12-22</end></TimeSpan>
+      <Point><coordinates>-0.1331,51.5068,0</coordinates></Point>
+    </Placemark>
+
+    <Placemark>
+      <name>Маршрут подорожі навколо світу</name>
+      <styleUrl>#route</styleUrl>
+      <LineString>
+        <tessellate>1</tessellate>
+        <coordinates>
+          -0.1331,51.5068,0
+          32.5498,29.9668,0
+          72.8777,19.0760,0
+          81.8463,25.4358,0
+          88.3639,22.5726,0
+          114.1694,22.3193,0
+          121.4737,31.2304,0
+          139.6380,35.4437,0
+          -122.4194,37.7749,0
+          -95.9345,41.2565,0
+          -74.0060,40.7128,0
+          -2.9916,53.4084,0
+          -0.1331,51.5068,0
+        </coordinates>
+      </LineString>
+    </Placemark>
+  </Document>
+</kml>

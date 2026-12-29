@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2">
+  <Document>
+    <name>Война и мир (1805–1812)</name>
+    <Style id="society">
+      <IconStyle><color>ff3fd0f4</color><scale>1.1</scale></IconStyle>
+    </Style>
+    <Style id="battle">
+      <IconStyle><color>ff3c4ce7</color><scale>1.1</scale></IconStyle>
+    </Style>
+    <Placemark>
+      <name>Июль 1805: Салон Анны Павловны Шерер</name>
+      <description>Санкт-Петербург. Открытие романа.</description>
+      <styleUrl>#society</styleUrl>
+      <TimeSpan><begin>1805-07-15</begin><end>1812-12-31</end></TimeSpan>
+      <Point><coordinates>30.3146,59.9398,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Ноябрь 1805: Шёнграбенское сражение</name>
+      <description>Арьергардный бой отряда Багратиона.</description>
+      <styleUrl>#battle</styleUrl>
+      <TimeSpan><begin>1805-11-16</begin><end>1812-12-31</end></TimeSpan>
+      <Point><coordinates>16.0583,48.6472,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Декабрь 1805: Аустерлицкое сражение</name>
+      <description>Небо Аустерлица и ранение князя Андрея.</description>
+      <styleUrl>#battle</styleUrl>
+      <TimeSpan><begin>1805-12-02</begin><end>1812-12-31</end></TimeSpan>
+      <Point><coordinates>16.8764,49.1286,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Декабрь 1809: Первый бал Наташи Ростовой</name>
+      <description>Санкт-Петербург. Новогодний бал.</description>
+      <styleUrl>#society</styleUrl>
+      <TimeSpan><begin>1809-12-31</begin><end>1812-12-31</end></TimeSpan>
+      <Point><coordinates>30.3351,59.9343,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Сентябрь 1812: Бородинское сражение</name>
+      <description>Генеральное сражение Отечественной войны 1812 года.</description>
+      <styleUrl>#battle</styleUrl>
+      <TimeSpan><begin>1812-09-07</begin><end>1812-12-31</end></TimeSpan>
+      <Point><coordinates>35.8211,55.5258,0</coordinates></Point>
+    </Placemark>
+    <Placemark>
+      <name>Маршрут событий</name>
+      <LineString>
+        <tessellate>1</tessellate>
+        <coordinates>
+          30.3146,59.9398,0
+          16.0583,48.6472,0
+          16.8764,49.1286,0
+          30.3351,59.9343,0
+          35.8211,55.5258,0
+        </coordinates>
+      </LineString>
+    </Placemark>
+  </Document>
+</kml>
