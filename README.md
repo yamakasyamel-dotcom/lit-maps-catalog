@@ -1,2 +1,16 @@
-# lit-maps-catalog
-Interactive catalog of literary maps and KML routes for browser preview and Google Earth Pro.
+# Каталог литературных карт (KML)
+
+## Как запустить локально
+В терминале внутри папки `lit-maps-catalog`:
+```bash
+python -m http.server 8080
+```
+Откройте `http://localhost:8080`.
+
+## Как опубликовать бесплатно
+1. Загрузите папку `lit-maps-catalog` в репозиторий GitHub.
+2. В настройках репозитория включите **GitHub Pages** (ветка `main`, корень `/`).
+3. Чтобы добавить новое произведение, положите `.kml` в `kml/` и добавьте запись в `catalog.json`.
+
+## Открытие в Google Earth Pro
+Скачайте нужный `.kml` кнопкой **«Скачать KML»** и откройте через `Файл → Открыть...`.

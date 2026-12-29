@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Литературные карты — Каталог KML</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: #0f172a;
+      color: #e2e8f0;
+      display: grid;
+      grid-template-columns: 380px 1fr;
+      height: 100vh;
+    }
+    aside {
+      border-right: 1px solid #1e293b;
+      padding: 18px;
+      overflow-y: auto;
+      background: #111827;
+    }
+    h1 { margin: 0 0 6px; font-size: 20px; color: #f8fafc; }
+    .sub { margin: 0 0 14px; font-size: 13px; color: #94a3b8; }
+    input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid #334155;
+      background: #0f172a;
+      color: #f8fafc;
+      margin-bottom: 14px;
+      font-size: 14px;
+    }
+    .card {
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    .card.active { border-color: #eab308; }
+    .card h2 { margin: 0 0 4px; font-size: 16px; color: #f8fafc; }
+    .meta { font-size: 12px; color: #cbd5e1; margin-bottom: 8px; }
+    .desc { font-size: 13px; color: #cbd5e1; line-height: 1.45; margin: 0 0 10px; }
+    .actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    button, a.btn {
+      font-size: 12px;
+      padding: 7px 10px;
+      border-radius: 6px;
+      border: none;
+      cursor: pointer;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .btn-primary { background: #eab308; color: #0f172a; }
+    .btn-secondary { background: #334155; color: #f8fafc; }
+    #map { width: 100%; height: 100%; }
+    @media (max-width: 820px) {
+      body { grid-template-columns: 1fr; grid-template-rows: 52vh 48vh; }
+      aside { border-right: none; border-bottom: 1px solid #1e293b; }
+    }
+  </style>
+</head>
+<body>
+  <aside>
+    <h1>Карты литературы</h1>
+    <p class="sub">Каталог KML-маршрутов для предпросмотра и Google Earth Pro</p>
+    <input id="search" type="search" placeholder="Поиск по названию, автору или тегу..." />
+    <div id="list"></div>
+  </aside>
+  <main id="map"></main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script>
+    const map = L.map('map').setView([55.0, 32.0], 4);
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      maxZoom: 18,
+      attribution: '&copy; OpenStreetMap'
+    }).addTo(map);
+
+    let currentLayer = L.layerGroup().addTo(map);
+    let books = [];
+    let activeId = null;
+
+    function parseKmlAndRender(kmlText) {
+      currentLayer.clearLayers();
+      const xml = new DOMParser().parseFromString(kmlText, 'text/xml');
+      const placemarks = Array.from(xml.getElementsByTagName('Placemark'));
+      const bounds = [];
+
+      placemarks.forEach(pm => {
+        const name = pm.getElementsByTagName('name')[0]?.textContent?.trim() || 'Событие';
+        const desc = pm.getElementsByTagName('description')[0]?.textContent?.trim() || '';
+        const pointCoords = pm.getElementsByTagName('Point')[0]?.getElementsByTagName('coordinates')[0]?.textContent?.trim();
+        const lineCoords = pm.getElementsByTagName('LineString')[0]?.getElementsByTagName('coordinates')[0]?.textContent?.trim();
+
+        if (pointCoords) {
+          const [lon, lat] = pointCoords.split(',').map(Number);
+          if (!Number.isNaN(lat) && !Number.isNaN(lon)) {
+            const marker = L.circleMarker([lat, lon], {
+              radius: 7,
+              color: '#ffffff',
+              weight: 2,
+              fillColor: '#eab308',
+              fillOpacity: 0.95
+            }).bindPopup(`<strong>${name}</strong><br/>${desc}`);
+            marker.addTo(currentLayer);
+            bounds.push([lat, lon]);
+          }
+        }
+
+        if (lineCoords) {
+          const pts = lineCoords.trim().split(/\s+/).map(pair => {
+            const [lon, lat] = pair.split(',').map(Number);
+            return [lat, lon];
+          }).filter(([lat, lon]) => !Number.isNaN(lat) && !Number.isNaN(lon));
+
+          if (pts.length > 1) {
+            const line = L.polyline(pts, { color: '#38bdf8', weight: 3 });
+            line.addTo(currentLayer);
+            bounds.push(...pts);
+          }
+        }
+      });
+
+      if (bounds.length) {
+        map.fitBounds(bounds, { padding: [36, 36] });
+      }
+    }
+
+    async function loadBook(book) {
+      activeId = book.id;
+      renderList(document.getElementById('search').value);
+      try {
+        const res = await fetch(book.kml);
+        if (!res.ok) throw new Error('Не удалось загрузить KML');
+        const text = await res.text();
+        parseKmlAndRender(text);
+      } catch (err) {
+        alert('Откройте каталог через локальный сервер или GitHub Pages (fetch блокируется при прямом file://).');
+      }
+    }
+
+    function renderList(query = '') {
+      const q = query.trim().toLowerCase();
+      const filtered = books.filter(b =>
+        [b.title, b.author, b.period, ...(b.tags || [])].join(' ').toLowerCase().includes(q)
+      );
+      const container = document.getElementById('list');
+      container.innerHTML = '';
+
+      filtered.forEach(book => {
+        const el = document.createElement('div');
+        el.className = 'card' + (book.id === activeId ? ' active' : '');
+        el.innerHTML = `
+          <h2>${book.title}</h2>
+          <div class="meta">${book.author} · ${book.period} · ${book.pointsCount || 0} точек</div>
+          <p class="desc">${book.summary}</p>
+          <div class="actions">
+            <button class="btn-primary" data-id="${book.id}">Показать на карте</button>
+            <a class="btn btn-secondary" href="${book.kml}" download>Скачать KML</a>
+          </div>
+        `;
+        el.querySelector('button').addEventListener('click', () => loadBook(book));
+        container.appendChild(el);
+      });
+    }
+
+    document.getElementById('search').addEventListener('input', e => renderList(e.target.value));
+
+    fetch('catalog.json')
+      .then(r => r.json())
+      .then(data => {
+        books = data;
+        renderList();
+        if (books[0]) loadBook(books[0]);
+      })
+      .catch(() => {
+        document.getElementById('list').innerHTML =
+          '<p class="desc">Не удалось прочитать catalog.json. Запустите папку через локальный сервер или опубликуйте на GitHub Pages.</p>';
+      });
+  </script>
+</body>
+</html>
